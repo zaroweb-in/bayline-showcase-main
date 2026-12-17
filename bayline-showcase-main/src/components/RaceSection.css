@@ -1,7 +1,7 @@
 .race-section {
   position: relative;
   min-height: 100vh;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   overflow: hidden;
 }
@@ -158,6 +158,8 @@
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 0.75rem;
   margin: 2rem 0;
+  background: var(--paper);
+  padding: 1rem;
 }
 
 @media (max-width: 900px) {

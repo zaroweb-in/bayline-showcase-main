@@ -1,6 +1,6 @@
 .showroom-track {
   position: relative;
-  background: var(--night);
+  background: transparent;
 }
 
 .showroom-sticky {

@@ -280,13 +280,13 @@ export function FilmsSection() {
               const a1 = ((b.start - 90) * Math.PI) / 180;
               const a2 = ((b.end - 90) * Math.PI) / 180;
               const r = 115;
-              const x1 = 50 + Math.cos(a1) * r;
-              const y1 = 100 + Math.sin(a1) * r;
-              const x2 = 50 + Math.cos(a2) * r;
-              const y2 = 100 + Math.sin(a2) * r;
+              const x1 = (50 + Math.cos(a1) * r).toFixed(2);
+              const y1 = (100 + Math.sin(a1) * r).toFixed(2);
+              const x2 = (50 + Math.cos(a2) * r).toFixed(2);
+              const y2 = (100 + Math.sin(a2) * r).toFixed(2);
               const am = (((b.start + b.end) * 0.5 - 90) * Math.PI) / 180;
-              const labelX = 50 + Math.cos(am) * 41;
-              const labelY = 100 + Math.sin(am) * 76;
+              const labelX = (50 + Math.cos(am) * 41).toFixed(2);
+              const labelY = (100 + Math.sin(am) * 76).toFixed(2);
 
               return (
                 <button
@@ -323,13 +323,13 @@ export function FilmsSection() {
           </div>
 
           <div className="rev-ring" aria-hidden="true">
-            <div className="rev-needle" style={{ transform: `rotate(${needleDeg}deg)` }} />
+            <div className="rev-needle" style={{ transform: `rotate(${needleDeg.toFixed(2)}deg)` }} />
           </div>
 
           <div className="rev-center-hub">
             <div
               className="rev-hub-needle"
-              style={{ transform: `rotate(${activeBound ? needleDeg : 0}deg)` }}
+              style={{ transform: `rotate(${(activeBound ? needleDeg : 0).toFixed(2)}deg)` }}
               aria-hidden="true"
             />
             <div className="rev-rpm wide-display tabular">{displayRpm.toLocaleString()}</div>

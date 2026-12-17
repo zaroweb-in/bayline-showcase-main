@@ -1,6 +1,6 @@
 .end-section {
   position: relative;
-  background: var(--night);
+  background: transparent;
   color: var(--text);
   border-top: 1px solid var(--border-dark);
 }

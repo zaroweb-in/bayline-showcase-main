@@ -1,7 +1,7 @@
 .tunnel-section {
   position: relative;
   min-height: 100vh;
-  background: #040c1a;
+  background: transparent;
   color: var(--text);
   overflow: hidden;
 }

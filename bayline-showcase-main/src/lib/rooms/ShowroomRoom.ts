@@ -13,13 +13,13 @@ import type { SceneRoom } from '@/lib/stageEngine';
 import { stageEngine } from '@/lib/stageEngine';
 
 const FORECOURT_POSITIONS: Array<[number, number, number]> = [
-  [-9.8, 0, 12.2],
-  [-6.6, 0, 12.6],
-  [-3.4, 0, 12.1],
-  [2.8, 0, 12.2],
-  [5.8, 0, 12.5],
-  [8.6, 0, 12.4],
-  [11.4, 0, 12.2],
+  [-8.6, 0, 12.2],
+  [-5.8, 0, 12.5],
+  [-3.0, 0, 12.0],
+  [2.6, 0, 12.1],
+  [5.3, 0, 12.4],
+  [7.9, 0, 12.3],
+  [10.5, 0, 12.1],
 ];
 
 function createWallTextTexture(label: string, bgHex: string, mode: WallMode): THREE.CanvasTexture {
@@ -141,10 +141,14 @@ export class ShowroomRoom implements SceneRoom {
     const hemi = new THREE.HemisphereLight('#84a4d4', '#0b0e14', 0.85);
     this.scene.add(hemi);
 
-    const key = new THREE.DirectionalLight('#f4f7ff', 1.85);
+    const key = new THREE.DirectionalLight('#f4f7ff', 2.0);
     key.position.set(10, 18, 22);
     key.castShadow = true;
     this.scene.add(key);
+
+    const forecourtFill = new THREE.DirectionalLight('#dbe8ff', 1.2);
+    forecourtFill.position.set(-8, 7, 28);
+    this.scene.add(forecourtFill);
 
     const hallLight = new THREE.PointLight('#dceaff', 2.4, 75, 1.4);
     hallLight.position.set(0, 6.2, -16);
@@ -421,8 +425,9 @@ export class ShowroomRoom implements SceneRoom {
 
     if (state.phase === 'outside') {
       this.outsideLookYaw += (this.outsideLookTarget - this.outsideLookYaw) * Math.min(1, dt * 6);
-      const targetPos = new THREE.Vector3(Math.sin(this.outsideLookYaw) * 6, 2.75, 25.5);
-      const targetLook = new THREE.Vector3(0, 2.4, 2);
+      const distZ = this.camera.aspect < 1.35 ? 31.5 : 27.5;
+      const targetPos = new THREE.Vector3(Math.sin(this.outsideLookYaw) * 6, 2.75, distZ);
+      const targetLook = new THREE.Vector3(0, 2.1, 2);
       this.camPos.lerp(targetPos, Math.min(1, dt * 6));
       this.camLook.lerp(targetLook, Math.min(1, dt * 6));
     }

@@ -1,7 +1,7 @@
 .book-section {
   position: relative;
   min-height: 100vh;
-  background: #070a0f;
+  background: transparent;
   color: var(--text);
   overflow: hidden;
 }

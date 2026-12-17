@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CARS, type CarId, getCarById, getPaintForCar } from '@/data/cars';
 import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
@@ -30,12 +30,22 @@ function buildUpcomingDays(): Array<{ weekday: string; day: string; full: string
   });
 }
 
+const FALLBACK_DAYS = [
+  { weekday: 'Wed', day: '16', full: 'Wed 16 December' },
+  { weekday: 'Thu', day: '17', full: 'Thu 17 December' },
+  { weekday: 'Fri', day: '18', full: 'Fri 18 December' },
+  { weekday: 'Sat', day: '19', full: 'Sat 19 December' },
+  { weekday: 'Sun', day: '20', full: 'Sun 20 December' },
+  { weekday: 'Mon', day: '21', full: 'Mon 21 December' },
+  { weekday: 'Tue', day: '22', full: 'Tue 22 December' },
+];
+
 export function BookSection() {
   const { bookingCarId, paints, webglSupported } = useAppState();
   const secRef = useRef<HTMLElement | null>(null);
   const paneRef = useRef<HTMLDivElement | null>(null);
 
-  const upcoming = useMemo(() => buildUpcomingDays(), []);
+  const [upcoming, setUpcoming] = useState(FALLBACK_DAYS);
   const [driverName, setDriverName] = useState('');
   const [nameError, setNameError] = useState('');
   const [dayIdx, setDayIdx] = useState(3);
@@ -43,6 +53,7 @@ export function BookSection() {
   const [snapshotUrl, setSnapshotUrl] = useState<string | null>(null);
 
   useEffect(() => {
+    setUpcoming(buildUpcomingDays());
     if (!paneRef.current || !secRef.current) return;
     stageEngine.registerPane('book', paneRef.current, secRef.current, bookRoom);
     return () => stageEngine.unregisterPane('book');
